@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRUD Usuarios</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #020617;
+      color: #cbd5e1;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(148,163,184,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148,163,184,.04) 1px, transparent 1px);
+      background-size: 50px 50px;
+      z-index: 0;
+    }
+
+    .bg-glow {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(160px);
+      opacity: 0.12;
+      z-index: 0;
+      animation: floatGlow 10s ease-in-out infinite;
+    }
+
+    .glow-1 {
+      width: 700px; height: 700px;
+      background: #1e3a5f;
+      top: -250px; right: -200px;
+    }
+
+    .glow-2 {
+      width: 500px; height: 500px;
+      background: #0ea5e9;
+      bottom: -150px; left: -100px;
+      animation-delay: -5s;
+    }
+
+    @keyframes floatGlow {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -20px) scale(1.05); }
+      66% { transform: translate(-20px, 30px) scale(0.95); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 30px 40px 60px;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      margin-bottom: 40px;
+      border-bottom: 1px solid rgba(148,163,184,0.08);
+    }
+
+    .nav-logo {
+      font-family: 'Fira Code', monospace;
+      font-size: 1rem;
+      color: #38bdf8;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #64748b;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #7dd3fc;
+    }
+
+    /* Page title */
+    .page-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .page-header h1 {
+      font-size: 2.6rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #f1f5f9 0%, #7dd3fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+    }
+
+    .page-header p {
+      color: #64748b;
+      font-size: 1.05rem;
+      margin-top: 4px;
+    }
+
+    /* Layout vertical */
+    .crud-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Form card */
+    .form-card {
+      background: rgba(14, 165, 233, 0.03);
+      border: 1px solid rgba(148,163,184,0.1);
+      border-radius: 20px;
+      padding: 36px;
+    }
+
+    .form-card h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .form-card h2 .icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(14, 165, 233, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 22px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 14px 18px;
+      background: rgba(2, 6, 23, 0.6);
+      border: 1px solid rgba(148,163,184,0.12);
+      border-radius: 10px;
+      color: #e2e8f0;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus {
+      border-color: #0ea5e9;
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+    }
+
+    .form-group input::placeholder {
+      color: #475569;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 14px 24px;
+      border: none;
+      border-radius: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .btn-cancel {
+      background: rgba(148,163,184,0.08);
+      color: #94a3b8;
+      border: 1px solid rgba(148,163,184,0.1);
+      display: none;
+    }
+
+    .btn-cancel:hover {
+      background: rgba(148,163,184,0.15);
+      color: #cbd5e1;
+    }
+
+    .btn-cancel.show {
+      display: flex;
+    }
+
+    /* Users list header */
+    .list-section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .list-section-header h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .badge-count {
+      background: rgba(14, 165, 233, 0.15);
+      color: #7dd3fc;
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* User cards */
+    .users-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .user-card {
+      background: rgba(14, 165, 233, 0.03);
+      border: 1px solid rgba(148,163,184,0.1);
+      border-radius: 16px;
+      padding: 24px 28px;
+      transition: all 0.3s ease;
+    }
+
+    .user-card:hover {
+      border-color: rgba(14, 165, 233, 0.25);
+      box-shadow: 0 4px 20px rgba(2, 6, 23, 0.4);
+    }
+
+    .user-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .user-card-info {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .user-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0c4a6e, #0ea5e9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #bae6fd;
+      flex-shrink: 0;
+    }
+
+    .user-card-name {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 2px;
+    }
+
+    .user-card-email {
+      color: #7dd3fc;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.82rem;
+    }
+
+    .user-card-id {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.78rem;
+      color: #475569;
+      background: rgba(148,163,184,0.06);
+      padding: 4px 10px;
+      border-radius: 6px;
+      align-self: flex-start;
+    }
+
+    .user-card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid rgba(148,163,184,0.06);
+    }
+
+    .user-card-age {
+      font-size: 0.88rem;
+      color: #64748b;
+    }
+
+    .user-card-age span {
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
+    .action-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-edit,
+    .btn-delete {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn-edit {
+      background: rgba(14, 165, 233, 0.1);
+      color: #38bdf8;
+    }
+
+    .btn-edit:hover {
+      background: rgba(14, 165, 233, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .btn-delete {
+      background: rgba(239, 68, 68, 0.1);
+      color: #f87171;
+    }
+
+    .btn-delete:hover {
+      background: rgba(239, 68, 68, 0.2);
+      transform: translateY(-1px);
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #475569;
+      background: rgba(14, 165, 233, 0.02);
+      border: 1px dashed rgba(148,163,184,0.12);
+      border-radius: 16px;
+    }
+
+    .empty-state .empty-icon {
+      font-size: 3rem;
+      margin-bottom: 14px;
+      opacity: 0.5;
+    }
+
+    .empty-state p {
+      font-size: 0.95rem;
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: white;
+      z-index: 100;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.4s ease;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .toast.success {
+      background: linear-gradient(135deg, #059669, #10b981);
+      box-shadow: 0 8px 30px rgba(16, 185, 129, 0.2);
+    }
+
+    .toast.error {
+      background: linear-gradient(135deg, #dc2626, #ef4444);
+      box-shadow: 0 8px 30px rgba(239, 68, 68, 0.2);
+    }
+
+    .toast.info {
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      box-shadow: 0 8px 30px rgba(14, 165, 233, 0.2);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .container {
+        padding: 20px 16px 40px;
+      }
+
+      .crud-layout {
+        max-width: 100%;
+      }
+
+      .nav-links {
+        gap: 16px;
+      }
+
+      .page-header h1 {
+        font-size: 2rem;
+      }
+
+      .user-card-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
+
+  <div class="container">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+      <a href="/" class="nav-logo">&lt;DC /&gt;</a>
+      <ul class="nav-links">
+        <li><a href="/">Inicio</a></li>
+        <li><a href="/usuarios.html" class="active">Usuarios</a></li>
+      </ul>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <h1>Gestion de Usuarios</h1>
+      <p>Crear, leer, actualizar y eliminar usuarios</p>
+    </div>
+
+    <!-- CRUD Layout -->
+    <div class="crud-layout">
+
+      <!-- Form -->
+      <div class="form-card">
+        <h2>
+          <span class="icon" id="formIcon">+</span>
+          <span id="formTitle">Nuevo Usuario</span>
+        </h2>
+        <form id="userForm">
+          <input type="hidden" id="userId" value="">
+          <div class="form-group">
+            <label>Nombre</label>
+            <input type="text" id="nombre" placeholder="Ej: David Carhuaz" required>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="email" placeholder="Ej: david@tecsup.edu.pe" required>
+          </div>
+          <div class="form-group">
+            <label>Edad</label>
+            <input type="number" id="edad" placeholder="Ej: 21" min="1" max="120">
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-cancel" id="btnCancel" onclick="cancelEdit()">Cancelar</button>
+            <button type="submit" class="btn btn-primary" id="btnSubmit">Crear Usuario</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Users List -->
+      <div>
+        <div class="list-section-header">
+          <h2>Usuarios</h2>
+          <span class="badge-count" id="userCount">0 usuarios</span>
+        </div>
+        <div class="users-list" id="usersList"></div>
+        <div class="empty-state" id="emptyState" style="display:none;">
+          <div class="empty-icon">👤</div>
+          <p>No hay usuarios registrados</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const API = '/api/usuarios';
+    let editingId = null;
+
+    // Load users on page load
+    document.addEventListener('DOMContentLoaded', loadUsers);
+
+    // Form submit
+    document.getElementById('userForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const nombre = document.getElementById('nombre').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const edad = document.getElementById('edad').value;
+
+      if (!nombre || !email) {
+        showToast('Nombre y email son requeridos', 'error');
+        return;
+      }
+
+      const body = { nombre, email, edad: edad ? parseInt(edad) : null };
+
+      try {
+        if (editingId) {
+          await fetch(`${API}/${editingId}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body),
+          });
+          showToast('Usuario actualizado correctamente', 'success');
+          cancelEdit();
+        } else {
+          await fetch(API, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body),
+          });
+          showToast('Usuario creado correctamente', 'success');
+        }
+
+        document.getElementById('userForm').reset();
+        loadUsers();
+      } catch (err) {
+        showToast('Error al guardar usuario', 'error');
+      }
+    });
+
+    async function loadUsers() {
+      try {
+        const res = await fetch(API);
+        const usuarios = await res.json();
+        renderTable(usuarios);
+      } catch (err) {
+        showToast('Error al cargar usuarios', 'error');
+      }
+    }
+
+    function renderTable(usuarios) {
+      const list = document.getElementById('usersList');
+      const empty = document.getElementById('emptyState');
+      const count = document.getElementById('userCount');
+
+      count.textContent = `${usuarios.length} usuario${usuarios.length !== 1 ? 's' : ''}`;
+
+      if (usuarios.length === 0) {
+        list.innerHTML = '';
+        empty.style.display = 'block';
+        return;
+      }
+
+      empty.style.display = 'none';
+      list.innerHTML = usuarios.map(u => {
+        const initials = u.nombre.split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase();
+        return `
+        <div class="user-card">
+          <div class="user-card-top">
+            <div class="user-card-info">
+              <div class="user-avatar">${initials}</div>
+              <div>
+                <div class="user-card-name">${u.nombre}</div>
+                <div class="user-card-email">${u.email}</div>
+              </div>
+            </div>
+            <span class="user-card-id">#${u.id}</span>
+          </div>
+          <div class="user-card-bottom">
+            <div class="user-card-age">Edad: <span>${u.edad || '—'}</span></div>
+            <div class="action-btns">
+              <button class="btn-edit" onclick="editUser(${u.id}, '${u.nombre.replace(/'/g, "\\'")}', '${u.email.replace(/'/g, "\\'")}', ${u.edad || 'null'})">Editar</button>
+              <button class="btn-delete" onclick="deleteUser(${u.id})">Eliminar</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function editUser(id, nombre, email, edad) {
+      editingId = id;
+      document.getElementById('nombre').value = nombre;
+      document.getElementById('email').value = email;
+      document.getElementById('edad').value = edad || '';
+      document.getElementById('formTitle').textContent = 'Editar Usuario';
+      document.getElementById('formIcon').textContent = '✏';
+      document.getElementById('btnSubmit').textContent = 'Guardar Cambios';
+      document.getElementById('btnCancel').classList.add('show');
+
+      document.querySelector('.form-card').scrollIntoView({ behavior: 'smooth' });
+      showToast('Editando usuario #' + id, 'info');
+    }
+
+    function cancelEdit() {
+      editingId = null;
+      document.getElementById('userForm').reset();
+      document.getElementById('formTitle').textContent = 'Nuevo Usuario';
+      document.getElementById('formIcon').textContent = '+';
+      document.getElementById('btnSubmit').textContent = 'Crear Usuario';
+      document.getElementById('btnCancel').classList.remove('show');
+    }
+
+    async function deleteUser(id) {
+      if (!confirm('¿Estas seguro de eliminar este usuario?')) return;
+
+      try {
+        await fetch(`${API}/${id}`, { method: 'DELETE' });
+        showToast('Usuario eliminado', 'success');
+        if (editingId === id) cancelEdit();
+        loadUsers();
+      } catch (err) {
+        showToast('Error al eliminar usuario', 'error');
+      }
+    }
+
+    function showToast(message, type) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.className = `toast ${type} show`;
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+  </script>
+</body>
+</html>

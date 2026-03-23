@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm init:*)",
+      "Bash(npm install:*)",
+      "Bash(npm start:*)",
+      "Bash(start:*)",
+      "Bash(node index.js)",
+      "Bash(curl:*)",
+      "Bash(node -e \"const express = require\\(''express''\\); console.log\\(''Express version:'', require\\(''express/package.json''\\).version\\)\")"
+    ]
+  }
+}

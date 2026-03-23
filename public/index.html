@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>David Noe Carhuaz Vicaña | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #020617;
+      color: #cbd5e1;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ---- Fondo animado ---- */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(148,163,184,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148,163,184,.04) 1px, transparent 1px);
+      background-size: 50px 50px;
+      z-index: 0;
+    }
+
+    .bg-glow {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(160px);
+      opacity: 0.12;
+      z-index: 0;
+      animation: floatGlow 10s ease-in-out infinite;
+    }
+
+    .glow-1 {
+      width: 700px; height: 700px;
+      background: #1e3a5f;
+      top: -250px; right: -200px;
+    }
+
+    .glow-2 {
+      width: 500px; height: 500px;
+      background: #0ea5e9;
+      bottom: -150px; left: -100px;
+      animation-delay: -5s;
+    }
+
+    .glow-3 {
+      width: 400px; height: 400px;
+      background: #38bdf8;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation-delay: -3s;
+      opacity: 0.05;
+    }
+
+    @keyframes floatGlow {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -20px) scale(1.05); }
+      66% { transform: translate(-20px, 30px) scale(0.95); }
+    }
+
+    /* ---- Layout ---- */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 30px 20px 60px;
+    }
+
+    /* ---- Navbar ---- */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      margin-bottom: 20px;
+      border-bottom: 1px solid rgba(148,163,184,0.08);
+    }
+
+    .nav-logo {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.9rem;
+      color: #38bdf8;
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #64748b;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #7dd3fc;
+    }
+
+    /* ---- Hero ---- */
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      padding: 60px 0 50px;
+    }
+
+    .hero-avatar {
+      flex-shrink: 0;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0c4a6e 0%, #0ea5e9 50%, #38bdf8 100%);
+      padding: 4px;
+      animation: rotateBorder 6s linear infinite;
+      position: relative;
+    }
+
+    @keyframes rotateBorder {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(30deg); }
+    }
+
+    .hero-avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 52px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #0a1628 0%, #0c1e35 100%);
+    }
+
+    .hero-avatar-inner span {
+      background: linear-gradient(135deg, #bae6fd, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-text h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .hero-text h1 .first-name {
+      display: block;
+      background: linear-gradient(135deg, #f1f5f9 0%, #bae6fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-text h1 .last-name {
+      display: block;
+      background: linear-gradient(135deg, #0ea5e9 0%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 100px;
+      background: rgba(14, 165, 233, 0.08);
+      border: 1px solid rgba(14, 165, 233, 0.2);
+      font-size: 0.85rem;
+      color: #7dd3fc;
+      margin-bottom: 16px;
+    }
+
+    .hero-badge .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      animation: blink 2s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .hero-description {
+      font-size: 1.05rem;
+      color: #94a3b8;
+      line-height: 1.7;
+      max-width: 480px;
+    }
+
+    .hero-description strong {
+      color: #e2e8f0;
+    }
+
+    .hero-description .hl {
+      color: #7dd3fc;
+      font-weight: 500;
+    }
+
+    /* ---- Section ---- */
+    .section {
+      margin-bottom: 48px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .section-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .section-header h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .section-header .line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(148,163,184,0.12), transparent);
+    }
+
+    /* ---- Stats ---- */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+
+    .stat-card {
+      background: rgba(14, 165, 233, 0.03);
+      border: 1px solid rgba(14, 165, 233, 0.1);
+      border-radius: 16px;
+      padding: 24px 20px;
+      text-align: center;
+      transition: all 0.4s ease;
+    }
+
+    .stat-card:hover {
+      border-color: rgba(14, 165, 233, 0.3);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(14, 165, 233, 0.08);
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #bae6fd, #0ea5e9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: #64748b;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ---- Tech Stack ---- */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .tech-card {
+      background: rgba(14, 165, 233, 0.02);
+      border: 1px solid rgba(148,163,184,0.08);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tech-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 100%;
+      border-radius: 3px 0 0 3px;
+    }
+
+    .tech-card.python::before { background: linear-gradient(180deg, #0284c7, #0ea5e9); }
+    .tech-card.java::before { background: linear-gradient(180deg, #0369a1, #38bdf8); }
+    .tech-card.kotlin::before { background: linear-gradient(180deg, #075985, #7dd3fc); }
+    .tech-card.php::before { background: linear-gradient(180deg, #0c4a6e, #bae6fd); }
+
+    .tech-card:hover {
+      border-color: rgba(14, 165, 233, 0.2);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(2, 6, 23, 0.5);
+    }
+
+    .tech-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+
+    .tech-card.python .tech-icon { background: rgba(14, 165, 233, 0.1); }
+    .tech-card.java .tech-icon { background: rgba(3, 105, 161, 0.15); }
+    .tech-card.kotlin .tech-icon { background: rgba(7, 89, 133, 0.15); }
+    .tech-card.php .tech-icon { background: rgba(12, 74, 110, 0.15); }
+
+    .tech-info h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 4px;
+    }
+
+    .tech-framework {
+      display: inline-block;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .tech-card.python .tech-framework { background: rgba(14,165,233,0.12); color: #7dd3fc; }
+    .tech-card.java .tech-framework { background: rgba(3,105,161,0.15); color: #38bdf8; }
+    .tech-card.kotlin .tech-framework { background: rgba(7,89,133,0.15); color: #bae6fd; }
+    .tech-card.php .tech-framework { background: rgba(12,74,110,0.15); color: #e0f2fe; }
+
+    .tech-info p {
+      font-size: 0.85rem;
+      color: #64748b;
+      line-height: 1.5;
+    }
+
+    /* ---- Intereses ---- */
+    .interests-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .interest-card {
+      background: rgba(14, 165, 233, 0.02);
+      border: 1px solid rgba(148,163,184,0.08);
+      border-radius: 16px;
+      padding: 32px 20px;
+      text-align: center;
+      transition: all 0.4s ease;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .interest-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      opacity: 0;
+      transition: opacity 0.4s;
+      background: radial-gradient(circle at center, rgba(14,165,233,0.06), transparent 70%);
+    }
+
+    .interest-card:hover::after {
+      opacity: 1;
+    }
+
+    .interest-card:hover {
+      border-color: rgba(14, 165, 233, 0.2);
+      transform: translateY(-4px);
+    }
+
+    .interest-emoji {
+      font-size: 2.8rem;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .interest-card h4 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 6px;
+    }
+
+    .interest-card p {
+      font-size: 0.82rem;
+      color: #64748b;
+      line-height: 1.5;
+    }
+
+    /* ---- Footer ---- */
+    .footer {
+      text-align: center;
+      padding: 48px 0 24px;
+      border-top: 1px solid rgba(148,163,184,0.06);
+      margin-top: 20px;
+    }
+
+    .footer p {
+      font-size: 0.82rem;
+      color: #334155;
+    }
+
+    .footer .name {
+      color: #0ea5e9;
+      font-weight: 600;
+    }
+
+    .footer .year {
+      color: #475569;
+    }
+
+    /* ---- Animations ---- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+        padding: 40px 0 30px;
+      }
+
+      .hero-avatar {
+        width: 140px;
+        height: 140px;
+      }
+
+      .hero-avatar-inner {
+        font-size: 40px;
+      }
+
+      .hero-text h1 {
+        font-size: 2rem;
+      }
+
+      .hero-description {
+        max-width: 100%;
+      }
+
+      .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .tech-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .interests-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        gap: 16px;
+      }
+
+      .api-desc {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-text h1 {
+        font-size: 1.7rem;
+      }
+
+      .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .stat-number {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
+  <div class="bg-glow glow-3"></div>
+
+  <div class="container">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="nav-logo">&lt;DC /&gt;</div>
+      <ul class="nav-links">
+        <li><a href="#sobre-mi">Sobre mi</a></li>
+        <li><a href="#tecnologias">Tech Stack</a></li>
+        <li><a href="#intereses">Intereses</a></li>
+        <li><a href="/usuarios.html">Usuarios</a></li>
+      </ul>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero reveal">
+      <div class="hero-avatar">
+        <div class="hero-avatar-inner">
+          <span>DC</span>
+        </div>
+      </div>
+      <div class="hero-text">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          Estudiante de Desarrollo de Software
+        </div>
+        <h1>
+          <span class="first-name">David Noe</span>
+          <span class="last-name">Carhuaz Vicaña</span>
+        </h1>
+        <p class="hero-description">
+          Estudiante en <strong>Tecsup</strong>, carrera de
+          <span class="hl">Diseño y Desarrollo de Software</span>,
+          cursando el <span class="hl">5to ciclo</span>. Me apasiona aprender
+          nuevas tecnologias y reforzar lo que ya conozco. Cada dia busco
+          crecer como desarrollador, explorando lenguajes, frameworks y
+          herramientas que me permitan crear soluciones reales.
+        </p>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats-row reveal" id="sobre-mi">
+      <div class="stat-card">
+        <div class="stat-number">5to</div>
+        <div class="stat-label">Ciclo</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">4+</div>
+        <div class="stat-label">Lenguajes</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">4</div>
+        <div class="stat-label">Frameworks</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">&infin;</div>
+        <div class="stat-label">Ganas de aprender</div>
+      </div>
+    </section>
+
+    <!-- Tech Stack -->
+    <section class="section reveal" id="tecnologias">
+      <div class="section-header">
+        <div class="section-icon" style="background: rgba(14,165,233,0.1);">
+          &lt;/&gt;
+        </div>
+        <h2>Tech Stack</h2>
+        <div class="line"></div>
+      </div>
+      <div class="tech-grid">
+        <div class="tech-card python">
+          <div class="tech-icon">🐍</div>
+          <div class="tech-info">
+            <h3>Python</h3>
+            <span class="tech-framework">Django</span>
+            <p>Desarrollo web backend, APIs y logica de negocio con uno de los frameworks mas completos</p>
+          </div>
+        </div>
+        <div class="tech-card java">
+          <div class="tech-icon">☕</div>
+          <div class="tech-info">
+            <h3>Java</h3>
+            <span class="tech-framework">Spring Boot</span>
+            <p>APIs robustas, microservicios y aplicaciones empresariales escalables</p>
+          </div>
+        </div>
+        <div class="tech-card kotlin">
+          <div class="tech-icon">📱</div>
+          <div class="tech-info">
+            <h3>Kotlin</h3>
+            <span class="tech-framework">Android</span>
+            <p>Desarrollo de aplicaciones moviles nativas con el lenguaje moderno de Android</p>
+          </div>
+        </div>
+        <div class="tech-card php">
+          <div class="tech-icon">🐘</div>
+          <div class="tech-info">
+            <h3>PHP</h3>
+            <span class="tech-framework">Laravel</span>
+            <p>Aplicaciones web completas y elegantes con el framework mas popular de PHP</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Intereses -->
+    <section class="section reveal" id="intereses">
+      <div class="section-header">
+        <div class="section-icon" style="background: rgba(56,189,248,0.1);">
+          ✨
+        </div>
+        <h2>Fuera del Codigo</h2>
+        <div class="line"></div>
+      </div>
+      <div class="interests-grid">
+        <div class="interest-card">
+          <span class="interest-emoji">🎵</span>
+          <h4>Musica</h4>
+          <p>Siempre con audifonos puestos, la musica es mi compania mientras programo y en mi dia a dia</p>
+        </div>
+        <div class="interest-card">
+          <span class="interest-emoji">👥</span>
+          <h4>Amigos</h4>
+          <p>Pasarla bien con la gente que importa, compartir risas y buenos momentos</p>
+        </div>
+        <div class="interest-card">
+          <span class="interest-emoji">🎮</span>
+          <h4>Gaming</h4>
+          <p>Unos buenos juegos para desconectar, relajarme y disfrutar en mi tiempo libre</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Hecho con &lt;/&gt; por <span class="name">David Carhuaz</span> &mdash; <span class="year">Tecsup 2026</span></p>
+    </footer>
+
+  </div>
+
+  <script>
+    // Scroll reveal animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, index * 100);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
